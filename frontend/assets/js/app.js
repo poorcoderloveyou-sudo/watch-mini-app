@@ -282,7 +282,26 @@ function renderCheckout() {
     placeOrder(name, phone, addr, city);
   };
 }
-function placeOrder(name, phone, addr, city) {
+async function placeOrder(name, phone, addr, city) {
+  if (window.API_BASE && window.Telegram?.WebApp?.initData) {
+    try {
+      var res = await fetch(API_BASE + "/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          initData: Telegram.WebApp.initData,
+          items: cartItems(),
+          customer: { name, phone, address: addr, city: city === "pp" ? "Phnom Penh" : "Province" },
+          paymentMethod: payMethod,
+        }),
+      });
+      var data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Order failed");
+      cart = {}; syncBadges(); renderGrid(); closeDrawer();
+      toast("Order " + data.orderId + " received");
+      return;
+    } catch (e) { toast(e.message); return; }
+  }
   var t = totals(city);
   var orderId = "ORD-" + String(Date.now()).slice(-6);
   var lines = cartItems().map(function (i) {

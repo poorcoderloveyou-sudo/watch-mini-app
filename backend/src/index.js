@@ -1,7 +1,9 @@
 const CATALOG = {
-  1: { name: "Classic Silver 40mm", price: 45, stock: 10 },
-  2: { name: "Chronograph Black 42mm", price: 65, stock: 5 },
-  3: { name: "Sport Dive Steel 41mm", price: 80, stock: 3 },
+  1: { name: "Classic Minimalist Silver", price: 45, stock: 10 },
+  2: { name: "Chronograph Black Leather", price: 65, stock: 5 },
+  3: { name: "Sport Dive Steel Blue", price: 80, stock: 3 },
+  4: { name: "Gold Noir Minimal", price: 95, stock: 4 },
+  5: { name: "Rose Gold White Dial", price: 55, stock: 8 },
 };
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -67,7 +69,7 @@ export default {
         if (!w || it.qty < 1 || it.qty > w.stock)
           return json({ error: "Item unavailable" }, 400);
         subtotal += w.price * it.qty;
-        lines.push(`${w.name} x${it.qty} ($${w.price * it.qty})`);
+        lines.push(`${w.name} (${it.size || ""}) x${it.qty} ($${w.price * it.qty})`);
       }
       const fee = customer.city === "Phnom Penh" ? 1.5 : 2.5,
         total = subtotal + fee,
@@ -144,6 +146,12 @@ export default {
             o.status === "CONFIRMED"
               ? `🎉 Order ${orderId} confirmed. Preparing delivery.`
               : `❌ Order ${orderId} cancelled.`,
+        });
+      }
+      if (up.message?.text === "/myid") {
+        await tg(env, "sendMessage", {
+          chat_id: up.message.chat.id,
+          text: "Your Telegram ID: " + up.message.from.id,
         });
       }
       if (up.message?.text === "/start") {
