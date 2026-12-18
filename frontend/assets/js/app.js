@@ -226,6 +226,14 @@ function renderCheckout() {
     (payMethod === "COD" ? " on" : "") +
     '" data-pay="COD">Cash on Delivery<small>Pay when your watch arrives</small></button>' +
     "</div></div>" +
+    (payMethod === "KHQR"
+      ? '<div class="field"><label>Scan KHQR — pay shop owner</label>' +
+        (typeof KHQR_IMAGE !== "undefined" && KHQR_IMAGE
+          ? '<img src="' + KHQR_IMAGE + '" alt="Shop KHQR" style="width:220px;max-width:100%;display:block;margin:8px auto;background:#fff;padding:10px;border-radius:14px">' +
+            '<p style="text-align:center;opacity:.8">Pay to: ' + KHQR_NAME + '<br>Then place order + send receipt in bot chat.</p>'
+          : '<p style="text-align:center;opacity:.8;padding:18px;border:1px dashed #777;border-radius:14px">Demo: shop KHQR image appears here.<br>Client gives KHQR, you add it in setup.</p>') +
+        "</div>"
+      : "") +
     '<div id="coTotals"></div><div class="err" id="coErr"></div>';
   function paintTotals() {
     var tt = totals($("fCity").value);
