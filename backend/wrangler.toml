@@ -1,0 +1,6 @@
+name="watch-mini-app"
+main="src/index.js"
+compatibility_date="2025-01-01"
+[[kv_namespaces]]
+binding="ORDERS"
+id="PASTE_KV_ID_HERE"

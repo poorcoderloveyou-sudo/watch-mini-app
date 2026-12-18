@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>TIME·KH — Watch Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Barlow:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <div class="logo">TIME<b>·</b>KH</div>
+        <div class="spacer"></div>
+        <button class="cartbtn" id="openCart" aria-label="Open cart">
+          Cart <span class="cartcount" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-txt">
+          <span class="pill">New collection</span>
+          <h1>Time, worn <em>beautifully</em></h1>
+          <p>
+            Classic, sport and luxury watches — order in a few taps and pay by
+            KHQR or cash on delivery.
+          </p>
+          <div class="btnrow">
+            <a class="btn btn-tg" href="#shop">Shop collection</a>
+            <a class="btn btn-gold" href="#order">How to order</a>
+          </div>
+          <div class="trustrow">
+            <span>Pay <b>KHQR</b></span
+            ><span><b>Cash</b> on delivery</span>
+            <span>Phnom Penh <b>$1.50</b></span
+            ><span>Province <b>$2.50</b></span>
+          </div>
+        </div>
+        <img
+          src="assets/img/watch-1.jpg"
+          alt="Gold minimalist watch with black dial on dark leather"
+        />
+      </section>
+
+      <!-- SHOP -->
+      <section id="shop">
+        <div class="kicker">Shop</div>
+        <h2>Collections</h2>
+        <p class="sub">
+          Choose your size, add to cart, and check out. We confirm every order
+          before delivery.
+        </p>
+        <div class="tools">
+          <input
+            class="search"
+            id="search"
+            type="search"
+            placeholder="Search watch…"
+            aria-label="Search watch"
+          />
+          <button class="chip on" data-filter="all">All</button>
+          <button class="chip" data-filter="classic">Classic</button>
+          <button class="chip" data-filter="sport">Sport</button>
+          <button class="chip" data-filter="luxury">Luxury</button>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <!-- OUR STORE -->
+      <section class="store-split" id="store">
+        <img
+          src="assets/img/watch-2.jpg"
+          alt="Black chronograph watch with brown leather strap"
+        />
+        <div class="store-txt">
+          <h2>Our store</h2>
+          <p>
+            Every watch is checked before it leaves us. Pay by ABA KHQR, or pay
+            cash when your watch arrives — whichever is easier for you.
+          </p>
+          <p>Delivery in Phnom Penh and to all provinces.</p>
+          <div class="store-stats">
+            <div><b>KHQR</b><span>Pay by QR</span></div>
+            <div><b>COD</b><span>Cash on delivery</span></div>
+            <div><b>Fast</b><span>Order confirmation</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW TO ORDER -->
+      <section id="order">
+        <div class="kicker">Easy ordering</div>
+        <h2>How to order</h2>
+        <div class="flow">
+          <div>
+            <div class="num">1</div>
+            <div>
+              <b>Choose your watch</b
+              ><span
+                >Pick a style and case size, then add it to your cart.</span
+              >
+            </div>
+          </div>
+          <div>
+            <div class="num">2</div>
+            <div>
+              <b>Check out</b
+              ><span>Add your name, phone number and delivery address.</span>
+            </div>
+          </div>
+          <div>
+            <div class="num">3</div>
+            <div>
+              <b>Pay &amp; receive</b
+              ><span
+                >Pay by KHQR or cash on delivery. We confirm your order, then
+                send your watch.</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="foot">
+          <h4>Time·KH</h4>
+          <p>
+            Watches for every day and every occasion. Order here, pay by KHQR or
+            cash on delivery.
+          </p>
+          <a class="btn btn-gold" href="#shop">Shop watches</a>
+        </div>
+        <div class="foot-base">
+          <span>TIME·KH</span><span>KHQR · Cash on delivery</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Bottom bar -->
+    <div class="bottombar">
+      <div class="bottombar-in">
+        <a class="btn btn-ghost" href="#shop">Watches</a>
+        <button class="btn btn-tg" id="bottomCart">
+          View cart · <span id="bottomTotal">$0.00</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart drawer -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Cart and checkout">
+      <div class="drawer-h">
+        <h3 id="drawerTitle">Your cart</h3>
+        <button class="x" id="closeDrawer" aria-label="Close">✕</button>
+      </div>
+      <div class="drawer-b" id="drawerBody"></div>
+      <div class="drawer-f" id="drawerFoot"></div>
+    </aside>
+
+    <!-- Order modal -->
+    <div class="modal" id="modal">
+      <div class="modal-card" id="modalCard"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
